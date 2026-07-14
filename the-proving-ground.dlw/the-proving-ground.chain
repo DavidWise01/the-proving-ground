@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 1394
+slug  : the-proving-ground
+seal  : 622cfed4c8bd0c782979f6e3ee600030cd6ba90e2b3f55ee7c74047e9ac1ebfa
+prev  : cbc9a3e9de36ef0a513b068a63c293ca575e837e28ea5bc019e1996a6b63c765
+link  : ccd922e044593d313ed1a461f2f3d0eb60906d5840462ecbf863cf20af1ca089
+head  : ccd922e044593d313ed1a461f2f3d0eb60906d5840462ecbf863cf20af1ca089
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
