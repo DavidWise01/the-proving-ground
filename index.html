@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE PROVING GROUND — the tools that actually ran</title>
+<style>
+  :root{--bg:#140f2c;--ink:#eee9fb;--ink2:#bcb2df;--dim:#867bab;--line:#2a2350;
+    --green:#4fd0a8;--purple:#b48ad8;--gold:#e6c069;--orange:#f0913a;--red:#e0705a;--cyan:#46c7d8;
+    --lit:#5ad0c0;--fig:#b09ad8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(ellipse at 50% -8%,#241a52,#0c0820 80%);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;padding:24px 16px 48px;min-height:100vh;font-size:13.5px;line-height:1.5}
+  .wrap{max-width:940px;margin:0 auto}
+  nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:20px}
+  nav b{color:var(--green);font-weight:800;letter-spacing:.05em} nav a{color:var(--ink2);text-decoration:none} nav a:hover{color:var(--green)} nav .home{color:var(--dim)}
+  header{text-align:center;margin-bottom:16px}
+  header h1{font-size:27px;font-weight:800;font-family:'Iowan Old Style',Palatino,Georgia,serif;color:var(--ink);letter-spacing:.01em}
+  header h1 .g{color:var(--green)}
+  header .sub{font-size:13px;color:var(--ink2);max-width:680px;margin:9px auto 0;font-style:italic}
+  .bar{max-width:760px;margin:16px auto 0;background:rgba(79,208,168,.06);border:1px solid rgba(79,208,168,.26);border-radius:10px;padding:11px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink2);line-height:1.62}
+  .bar b{color:var(--green)} .bar .k{color:var(--dim)}
+  .legend{text-align:center;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--dim);margin:14px 0 4px}
+  .chip{display:inline-block;font-weight:800;padding:1px 6px;border-radius:9px;font-size:9.5px;vertical-align:middle}
+  .chip.live{background:rgba(79,208,168,.15);color:var(--green);border:1px solid var(--green)}
+  .chip.off{background:rgba(240,145,58,.13);color:var(--orange);border:1px solid var(--orange)}
+  section{margin-top:26px}
+  .tier{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+  .tier .n{font-family:'Iowan Old Style',Georgia,serif;font-size:19px;font-weight:800;color:var(--green)}
+  .tier h2{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .tier .d{font-size:11px;color:var(--dim);margin-left:auto;font-family:ui-monospace,monospace}
+  .tool{padding:12px 2px 12px;border-bottom:1px solid rgba(42,35,80,.6)}
+  .tool .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .tool a.name{font-weight:700;color:var(--ink);text-decoration:none;font-size:14.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tool a.name:hover{color:var(--green);text-decoration:underline}
+  .tool .proof{margin-top:4px;color:var(--ink2);font-size:12.5px}
+  .tool .cav{margin-top:3px;color:var(--dim);font-size:11px}
+  .tool .cav b{color:var(--fig)}
+  .coda{margin-top:12px;background:rgba(176,154,216,.05);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .coda h3{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fig);margin-bottom:5px}
+  .coda p{font-size:11.5px;color:var(--dim);margin-bottom:10px}
+  .coda .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+  @media(max-width:620px){.coda .grid{grid-template-columns:1fr}}
+  .coda .grid a{color:var(--ink2);text-decoration:none;font-family:ui-monospace,monospace;font-size:11.5px}
+  .coda .grid a:hover{color:var(--purple)} .coda .grid a span{color:var(--dim);font-size:10px}
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--dim);line-height:1.62}
+  footer b{color:var(--ink2)} footer .warn{color:var(--orange)}
+  .tag{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:9px}
+  .tag.lit{background:rgba(90,208,192,.14);color:var(--lit);border:1px solid var(--lit)}
+  .tag.fig{background:rgba(176,154,216,.13);color:var(--fig);border:1px solid var(--fig)}
+</style></head><body><div class="wrap">
+<nav>
+  <b>THE PROVING GROUND</b><span class="home">›</span>
+  <a href="../ud0/">ud0 front door ⌂</a>
+  <a href="../the-chain/">the chain</a>
+  <a href="../the-draft/">the draft</a>
+  <a href="../the-stitch/">a scanner darkly</a>
+</nav>
+
+<header>
+  <h1>THE <span class="g">PROVING</span> GROUND</h1>
+  <div class="sub">The tools in the corpus that actually <b>ran</b> — real models, measured numbers, proven algorithms — collated in one place, and separated honestly from the figures.</div>
+  <div class="bar">
+    <b>THE BAR.</b> <span class="k">A tool earns a place here only if a real computation happened and produced a number you can point to:</span> a real trained model was run (GPT-2, DistilGPT-2, BERT, a WikiText transformer), a proven algorithm is recomputed live, or a cryptographic seal recomputes itself. <span class="k">Everything else in the ~1,400-sphere corpus is the interpretive / figurative layer — real ideas, but not this.</span><br>
+    <span class="k">Each entry was</span> <b>adversarially verified</b> <span class="k">— 41 candidates read one-by-one, default-to-reject; 24 were sent back (15 are real algorithms on</span> <i>toy</i> <span class="k">data, 9 are figures). What follows is what survived.</span>
+  </div>
+  <div class="legend"><span class="chip live">⟳ LIVE</span> recomputed in your browser &nbsp;·&nbsp; <span class="chip off">▪ RAN OFFLINE</span> real model ran offline; the page renders the recorded result</div>
+</header>
+
+<section>
+  <div class="tier"><span class="n">①</span><h2>Ran a real model</h2><span class="d">12 · real GPT-2 / BERT / DistilGPT-2 / WikiText</span></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../transformer-fusion-kit/">transformer-fusion-kit</a></div>
+    <div class="proof">A from-scratch <b>76.5M-param transformer trained on WikiText-103</b>; measured test perplexity <b>52.45</b>, fused with count + kNN models down to <b>25.25</b> — run on an RTX 4050.</div>
+    <div class="cav">A runnable Python kit (no in-browser view). <b>Honest correction shipped:</b> the aspirational ~20/~48 numbers were targets; a v1/v2 "−1.21 gate win" was <b>retracted</b> after leak-free re-measurement.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../transformer-block/">transformer-block</a></div>
+    <div class="proof">A GPT-2 block rebuilt in numpy from <b>DistilGPT-2's real weights</b>, verified against HuggingFace to <b>2.3e-7</b>; then quantized to MXFP4 — weights ~20-25% error, but block output drifts <b>~35%</b> (error compounds).</div>
+    <div class="cav">Numbers from one offline run, rendered by the canvas; the 2.3e-7 match is the internal witness that the reconstruction is real.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../trained-on-the-cross/">trained-on-the-cross</a></div>
+    <div class="proof">A from-scratch char-transformer <b>A/B on TinyShakespeare</b>: a custom "seeded cross" attention trains to <b>within 1.2% of softmax perplexity</b> (6.80 vs 6.72), at ~1.75× compute.</div>
+    <div class="cav">A 0.6M-param CPU run, numbers baked into the page — a small-scale floor-holding result, explicitly <b>not</b> a GPT-scale quality claim.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../the-seeded-cross/">the-seeded-cross</a></div>
+    <div class="proof">The seeded-cross kernel swapped for softmax in <b>real DistilGPT-2</b> attention (all 12 heads): stays valid (Σ=1), <b>100% top-token agreement</b>, sharper (entropy ratio ~0.58), block drift ~0.16.</div>
+    <div class="cav">Renders precomputed constants; a drop-in swap on softmax-trained weights — "sharper" means different-from-softmax, not better.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../jlens-tone-inflection/">jlens-tone-inflection</a></div>
+    <div class="proof">A Jacobian lens on <b>real GPT-2 124M</b>: exact affine reconstruction proven by three fp32-floor witnesses (<b>3.81e-5</b>); reads how words, tone and tense come into focus across the stack.</div>
+    <div class="cav">Precomputed JSON rendered client-side; the recorded witnesses are the proof, not an in-browser re-run.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../the-attention-fracture/">the-attention-fracture</a></div>
+    <div class="proof"><b>GPT-2 124M</b> attention read out under emotional/intentional load: retrieval survives (a relay L6H4→L10H0), integration and priors fracture — real offline measurements (row-sum residual 4.8e-7).</div>
+    <div class="cav">Replays a static JSON blob; the "five fractures" narrative is interpretation layered on real numbers.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../the-toroidal-audit/">the-toroidal-audit</a></div>
+    <div class="proof"><b>GPT-2 124M</b> logit-lens audit: KL(final‖layer&nbsp;k) peaks <b>1.86 nats</b> at L1 and drops below 1 nat only by L8 — the lens is an unreliable witness for the first two-thirds of the stack.</div>
+    <div class="cav">Baked KL trajectories (final-layer self-KL ≈ 2e-7, the numerical sanity check); the affect axes are crude.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../two-basins/">two-basins</a></div>
+    <div class="proof">Real <b>BERT-tiny embeddings</b>: two near-orthogonal word-neighborhoods (principal angles <b>~75°</b>) that share exactly one word — measured, not modeled.</div>
+    <div class="cav">Values hardcoded into the page; README asserts node-verification of the angles.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip off">▪</span><a class="name" href="../the-word-silo/">the-word-silo</a></div>
+    <div class="proof">A word's "weight" = its <b>real measured GPT-2 input-embedding L2 norm</b> (love 0.502 lightest → rage 0.799 heaviest).</div>
+    <div class="cav">The nine-layer "confinement" physics wrapped around it is a <b>toy ODE</b> — only the embedding norms are real. See its honest sibling <a href="../the-weight-of-a-word/" style="color:var(--green)">the-weight-of-a-word</a> below.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../attention-observatory/">attention-observatory</a></div>
+    <div class="proof">Real <b>BERT attention</b> through one <b>live eigendecomposition</b> → dimension / curvature / coherence / flow — and each claim is <b>audited against a shuffle null</b> (curvature honestly reads ARTIFACT).</div>
+    <div class="cav">BERT ran offline (attention matrices embedded); the eigendecomposition and the null audit run live in-browser.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../dimension-leapfrog/">dimension-leapfrog</a></div>
+    <div class="proof">Tours real <b>BERT-tiny attention geometry</b> with a <b>live geodesic→MDS eigendecomposition</b>: intrinsic dim ~5, curvature <b>10.2%</b> (reproduced exactly in numpy); paste your own matrix.</div>
+    <div class="cav">The BERT forward pass was offline (matrices hardcoded); the geometry is computed live.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../the-flooding/">the-flooding</a></div>
+    <div class="proof">Attention-as-random-walk: diffusion computed <b>exactly as Aᵗ</b> on real row-stochastic BERT attention (every row sums to 1.0000), with live stationary-distribution and spectral (Jacobi) math.</div>
+    <div class="cav">The shuffle-test headline (0.91→−0.02, function vs content words) is asserted in prose, <b>not</b> recomputed; the diffusion substrate is what runs live.</div></div>
+</section>
+
+<section>
+  <div class="tier"><span class="n">②</span><h2>Proven algorithm, live</h2><span class="d">4 · no trained model — verifiable math, recomputed in-browser</span></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../the-draft/">the-draft</a></div>
+    <div class="proof"><b>Speculative decoding</b>, live: accept/reject + residual (p−q)₊ resampling, and the emitted distribution <b>provably equals the target</b> at any speculation length (exactness demonstrated in-browser; I confirmed it in node to within 0.001).</div>
+    <div class="cav">Toy 6-word distributions, an idealized cost model — the <i>mechanism and the exactness</i> are what's real. Part of <a href="../the-stitch/" style="color:var(--green)">A Scanner Darkly</a>.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../perceptron-convergence/">perceptron-convergence</a></div>
+    <div class="proof">The <b>perceptron convergence theorem</b> run live: real w ← w + y·x updates on separable data, mistake count <b>provably capped by ⌈(R/γ)²⌉</b> and shown obeying the bound every run.</div>
+    <div class="cav">Synthetic separable data; it demonstrates the exact convergence math, separable case only.</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../forward-observers/">forward-observers</a></div>
+    <div class="proof">A <b>network-free canary detector</b> (word-boundary regex + SHA-256 dedupe) whose reproducible <b>self-test passes</b>; the in-browser port recomputes the identical SHA-256.</div>
+    <div class="cav">Shallow string-match + hash, not learned math; the self-test proves the detector primitive only (the GitHub-polling upstream is unverified).</div></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../the-weight-of-a-word/">the-weight-of-a-word</a></div>
+    <div class="proof"><b>Live Pearson correlations</b> on 33 real GPT-2 embedding norms: the norm sorts <b>register (r≈0.86)</b> with length entangled (r≈0.76), and the 8 lightest words are <b>exactly</b> the 8 function words — the norm is a frequency/register ladder, <b>not semantic mass</b>.</div>
+    <div class="cav">Uses the real GPT-2 norms from the-word-silo; the live computation is the correlation + set-membership proof.</div></div>
+</section>
+
+<section>
+  <div class="tier"><span class="n">③</span><h2>Self-verifying provenance</h2><span class="d">the seal that checks itself</span></div>
+
+  <div class="tool"><div class="top"><span class="chip live">⟳</span><a class="name" href="../the-chain/">the-chain</a></div>
+    <div class="proof">Recomputes the corpus's whole <b>SHA-256 seal-chain client-side, zero network</b> — the genesis independently confirmed against Node crypto; tamper any seal and watch the chain break.</div>
+    <div class="cav">Proves internal intactness (each link commits to the previous), not mint-time or repo authenticity. The same live mechanism powers the <a href="../series-1-celestial-heritage/" style="color:var(--green)">series</a> ring-seals and <a href="../akasha-constellation/" style="color:var(--green)">akasha-constellation</a>.</div></div>
+</section>
+
+<div class="coda">
+  <h3>Also real — but on toy data, not a real model</h3>
+  <p>These 15 run a <b>genuine algorithm live</b> in your browser, but on <b>synthetic / hand-built data</b> — no trained model, no real-world measurement. Real mechanism; not verified against reality. Kept honest and separate. <span class="tag fig">FIG-adjacent</span></p>
+  <div class="grid">
+    <a href="../the-cleave/">the-cleave <span>· early-exit, toy field</span></a>
+    <a href="../the-swarm/">the-swarm <span>· gradient ascent, toy mixture</span></a>
+    <a href="../jacobi-space/">jacobi-space <span>· basins on scattered points</span></a>
+    <a href="../the-jacobian-lens/">the-jacobian-lens <span>· real math, untrained toy net</span></a>
+    <a href="../attention-geometry/">attention-geometry <span>· MDS/Isomap, tree tokens</span></a>
+    <a href="../attention-synthesis/">attention-synthesis <span>· eigendecomp, constructed rows</span></a>
+    <a href="../attention-tail/">attention-tail <span>· softmax on set logits</span></a>
+    <a href="../the-mule-detector/">the-mule-detector <span>· kernels on synthetic crowd</span></a>
+    <a href="../the-heart/">the-heart <span>· live Jacobi, toy field</span></a>
+    <a href="../the-trinity-engine/">the-trinity-engine <span>· Cayley kernel, synthetic input</span></a>
+    <a href="../perceptron-capacity/">perceptron-capacity <span>· Cover's formula exact</span></a>
+    <a href="../perceptron-in-two-cubits/">perceptron-in-two-cubits <span>· quantum kernel, XOR</span></a>
+    <a href="../ripple-inference/">ripple-inference <span>· 6 checks, toy priors</span></a>
+    <a href="../surfacing/">surfacing <span>· real crypto, synthetic canaries</span></a>
+    <a href="../transformer-silo/">transformer-silo <span>· self-test passes, planted data</span></a>
+  </div>
+</div>
+
+<footer>
+  <b>How this list was made.</b> 41 candidate instruments were each read in full and adversarially classified this session (2026-07-13), defaulting to rejection. Survivors are quoted from their own artifacts. Two honest catches worth naming: <span class="warn">transformer-vs-ngram was excluded</span> — its "104.2 vs 107.6" perplexity is baked with no reproducible run behind it; and <span class="warn">the-jacobian-lens</span> anchor itself runs a <i>toy untrained</i> net (its real-GPT-2 work lives in jlens-tone-inflection, the-attention-fracture, the-toroidal-audit above).
+  <div style="margin-top:9px">A note the whole corpus keeps: <span class="tag lit">LIT</span> a real mechanism or a measured number &nbsp; <span class="tag fig">FIG</span> a figure or a lens. This page is the roll-call of the LIT tier. The rest is not lesser — it is the thinking around the measuring.</div>
+  <div style="margin-top:9px;color:#5a5278">David Lee Wise (ROOT0) / TriPod LLC · curated &amp; verified with AVAN · davidwise01.github.io/the-proving-ground/</div>
+</footer>
+</div>
+</body></html>
